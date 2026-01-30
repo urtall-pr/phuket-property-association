@@ -1,63 +1,135 @@
-import Image from "next/image";
+import { Header } from "./components/header";
+import { Property, PropertyCard } from "./components/property-card";
 
-export default function Home() {
+const PROPERTIES: Property[] = [
+  {
+    id: 1,
+    title: "Вилла с видом на океан в Паттайе",
+    priceTHB: 12500000,
+    area: 350,
+    imageUrl: "/assets/villa-pattaya.jpg",
+    location: "Паттайя, провинция Чонбури",
+  },
+  {
+    id: 2,
+    title: "Апартаменты в центре Бангкока",
+    priceTHB: 8500000,
+    area: 120,
+    imageUrl: "/assets/apartment-bangkok.jpg",
+    location: "Бангкок, район Силом",
+  },
+  {
+    id: 3,
+    title: "Кондо на Пхукете у пляжа",
+    priceTHB: 6500000,
+    area: 85,
+    imageUrl: "/assets/condo-phuket.jpg",
+    location: "Пхукет, пляж Карон",
+  },
+  {
+    id: 4,
+    title: "Таунхаус в Чиангмае",
+    priceTHB: 9500000,
+    area: 220,
+    imageUrl: "/assets/townhouse-chiangmai.jpg",
+    location: "Чиангмай, район Старого города",
+  },
+  {
+    id: 5,
+    title: "Пентхаус в Самуи",
+    priceTHB: 18500000,
+    area: 280,
+    imageUrl: "/assets/penthouse-samui.jpg",
+    location: "Самуи, пляж Чавенг",
+  },
+  {
+    id: 6,
+    title: "Студия в Бангкоке",
+    priceTHB: 3200000,
+    area: 45,
+    imageUrl: "/assets/studio-bangkok.jpg",
+    location: "Бангкок, район Асок",
+  },
+  {
+    id: 7,
+    title: "Вилла с бассейном в Хуахине",
+    priceTHB: 21500000,
+    area: 420,
+    imageUrl: "/assets/villa-huahin.jpg",
+    location: "Хуахин, пляжный район",
+  },
+  {
+    id: 8,
+    title: "Апартаменты бизнес-класса",
+    priceTHB: 12500000,
+    area: 180,
+    imageUrl: "/assets/business-apartment.jpg",
+    location: "Бангкок, район Тонг Ло",
+  },
+];
+
+export default function HomePage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+      <Header />
+
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div className="text-center mb-10 animate-slide-up">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
+            Премиум недвижимость в Таиланде
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-gray-600 max-w-2xl mx-auto">
+            Эксклюзивная подборка объектов недвижимости. Цены указаны в тайских
+            батах с автоматической конвертацией в выбранную валюту.
           </p>
+
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <div className="px-4 py-2 bg-primary-50 text-primary-700 rounded-lg text-sm font-medium">
+              🏠 {PROPERTIES.length} объектов
+            </div>
+            <div className="px-4 py-2 bg-success-50 text-success-700 rounded-lg text-sm font-medium">
+              💰 Цены в THB
+            </div>
+            <div className="px-4 py-2 bg-warning-50 text-warning-700 rounded-lg text-sm font-medium">
+              📍 4 города Таиланда
+            </div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {PROPERTIES.map((property) => (
+            <div
+              key={property.id}
+              className="animate-fade-in"
+              style={{ animationDelay: `${property.id * 100}ms` }}
+            >
+              <PropertyCard property={property} />
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 text-center">
+          <div className="inline-flex items-center gap-6 bg-white rounded-xl p-6 shadow-card">
+            <div className="text-center">
+              <div className="text-2xl font-bold text-primary-600">฿</div>
+              <div className="text-sm text-gray-600">Тайский бат</div>
+            </div>
+            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-success-600">$</div>
+              <div className="text-sm text-gray-600">Доллар США</div>
+            </div>
+            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-warning-600">€</div>
+              <div className="text-sm text-gray-600">Евро</div>
+            </div>
+            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="text-center">
+              <div className="text-2xl font-bold text-accent-600">₽</div>
+              <div className="text-sm text-gray-600">Российский рубль</div>
+            </div>
+          </div>
         </div>
       </main>
     </div>
