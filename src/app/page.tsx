@@ -70,64 +70,61 @@ const PROPERTIES: Property[] = [
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-gray-100">
+    <div className="min-h-screen bg-gray-50">
       <Header />
 
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="text-center mb-10 animate-slide-up">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900 mb-3">
-            Премиум недвижимость в Таиланде
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 lg:px-6 py-6">
+        <div className="text-center mb-8">
+          <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+            Недвижимость в Таиланде
           </h1>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Эксклюзивная подборка объектов недвижимости. Цены указаны в тайских
-            батах с автоматической конвертацией в выбранную валюту.
+          <p className="text-gray-600 text-sm sm:text-base">
+            {PROPERTIES.length} объектов • Цены в тайских батах
           </p>
-
-          <div className="mt-6 flex flex-wrap justify-center gap-4">
-            <div className="px-4 py-2 bg-primary-50 text-primary-700 rounded-lg text-sm font-medium">
-              🏠 {PROPERTIES.length} объектов
-            </div>
-            <div className="px-4 py-2 bg-success-50 text-success-700 rounded-lg text-sm font-medium">
-              💰 Цены в THB
-            </div>
-            <div className="px-4 py-2 bg-warning-50 text-warning-700 rounded-lg text-sm font-medium">
-              📍 4 города Таиланда
-            </div>
-          </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 lg:gap-6">
           {PROPERTIES.map((property) => (
-            <div
-              key={property.id}
-              className="animate-fade-in"
-              style={{ animationDelay: `${property.id * 100}ms` }}
-            >
-              <PropertyCard property={property} />
+            <div key={property.id} className="flex justify-center">
+              <div className="w-full max-w-[260px] sm:max-w-none">
+                <PropertyCard property={property} />
+              </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <div className="inline-flex items-center gap-6 bg-white rounded-xl p-6 shadow-card">
+        <div className="mt-10 text-center">
+          <div className="inline-flex flex-wrap justify-center items-center gap-4 sm:gap-6 bg-white rounded-lg sm:rounded-xl p-4 sm:p-6 shadow-md">
             <div className="text-center">
-              <div className="text-2xl font-bold text-primary-600">฿</div>
-              <div className="text-sm text-gray-600">Тайский бат</div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">
+                ฿
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">
+                Тайский бат
+              </div>
             </div>
-            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="h-6 sm:h-8 w-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-success-600">$</div>
-              <div className="text-sm text-gray-600">Доллар США</div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">
+                $
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">Доллар США</div>
             </div>
-            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="h-6 sm:h-8 w-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-warning-600">€</div>
-              <div className="text-sm text-gray-600">Евро</div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">
+                €
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">Евро</div>
             </div>
-            <div className="h-8 w-px bg-gray-200"></div>
+            <div className="h-6 sm:h-8 w-px bg-gray-200"></div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-accent-600">₽</div>
-              <div className="text-sm text-gray-600">Российский рубль</div>
+              <div className="text-xl sm:text-2xl font-bold text-gray-900">
+                ₽
+              </div>
+              <div className="text-xs sm:text-sm text-gray-600">
+                Российский рубль
+              </div>
             </div>
           </div>
         </div>
